@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jayeong Lee — HRD Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy-deep:  #07111F;
+  --navy:       #0C1D30;
+  --navy-mid:   #112840;
+  --navy-card:  #0F2236;
+  --navy-hover: #142E47;
+  --mint:       #3ECFBE;
+  --mint-dim:   rgba(62,207,190,0.12);
+  --mint-border:rgba(62,207,190,0.28);
+  --bg:         #07111F;
+  --text-main:  #E8EDF2;
+  --text-sub:   #8FA3B8;
+  --text-light: #556A7D;
+  --border:     rgba(255,255,255,0.07);
+  --radius:     12px;
+  --font:       'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+/* ── SCROLL ANIMATION ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #0E2340 0%, #07111F 55%);
+  border-bottom: 1px solid var(--border);
+  padding: 80px 0 72px;
+}
+.hero .page-wrap { display: flex; flex-direction: column; gap: 28px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+  opacity: 0.85;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--mint);
+  opacity: 0.5;
+}
+
+.hero-name {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-pill {
+  background: var(--mint-dim);
+  border: 1px solid var(--mint-border);
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.hero-tagline {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-sub);
+  line-height: 1.75;
+  max-width: 600px;
+  border-left: 2px solid var(--mint);
+  padding-left: 16px;
+  opacity: 0.9;
+}
+
+.hero-summary {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.hero-summary-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+.hero-summary-item::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--mint);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* ── SECTION ── */
+.section-block { padding: 64px 0 0; }
+
+.section-header { margin-bottom: 36px; }
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--mint);
+  margin-bottom: 14px;
+}
+.section-label-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.section-label-divider {
+  width: 1px;
+  height: 13px;
+  background: var(--text-light);
+  opacity: 0.5;
+}
+.section-label-desc {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sub);
+  letter-spacing: -0.01em;
+}
+
+.section-title-text {
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+/* ── PROJECT CARD ── */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--mint);
+  padding: 24px 26px;
+  background: var(--navy-card);
+  transition: border-color 0.25s, background 0.25s;
+}
+.card:hover {
+  background: var(--navy-hover);
+  border-color: rgba(255,255,255,0.12);
+  border-left-color: var(--mint);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.card-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: 0.06em;
+  background: var(--mint-dim);
+  border: 1px solid var(--mint-border);
+  padding: 3px 9px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.card-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #E8EDF2;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-sub);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 5px;
+  letter-spacing: -0.01em;
+}
+.badge-label {
+  color: var(--mint);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-section-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin: 14px 0 7px;
+}
+
+.card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.card-list li {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.7;
+}
+.card-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mint);
+  opacity: 0.45;
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin: 14px 0;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  background: var(--mint-dim);
+  border: 1px solid var(--mint-border);
+  border-left: 3px solid var(--mint);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.callout-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--mint);
+  border-radius: 50%;
+}
+.callout-text {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 80px;
+  padding: 28px 0 52px;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--mint);
+}
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .page-wrap { padding: 0 20px; }
+  .hero { padding: 56px 0 52px; }
+  .hero-name { font-size: 34px; }
+  .card-header { flex-direction: column; }
+  .section-title-text { font-size: 22px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="page-wrap">
+    <div class="hero-eyebrow">HRD Portfolio</div>
+    <div class="hero-name">Jayeong Lee</div>
+    <div class="hero-pills">
+      <span class="hero-pill">Innovation</span>
+      <span class="hero-pill">Professionalism</span>
+      <span class="hero-pill">Customer Orientation</span>
+    </div>
+    <p class="hero-tagline">
+      조직과 현업의 이슈를 학습 니즈로 전환하고 데이터와 협업을 기반으로 맞춤형 L&amp;D 솔루션을 설계·운영하며 구성원의 성장과 조직의 성과를 함께 만들어가는 HRD 담당자
+    </p>
+    <div class="hero-summary">
+      <div class="hero-summary-item">현업의 Pain Point를 반영한 교육 설계를 통해 비즈니스와 연결되는 HRD 경험 보유</div>
+      <div class="hero-summary-item">조직문화 프로그램과 진단 운영 경험을 통해 구성원 경험 관점의 문제 해결 역량 보유</div>
+      <div class="hero-summary-item">글로벌 법인 맞춤형 교육 설계 및 AI 학습 프로그램 운영 경험을 바탕으로 변화와 디지털 전환에 유연하게 대응</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- MAIN PROJECTS -->
+<section class="section-block">
+  <div class="page-wrap">
+    <div class="section-header fade-up">
+      <div class="section-label-row">
+        <span class="section-label-name">Main Projects</span>
+        <span class="section-label-divider"></span>
+        <span class="section-label-desc">기획 및 운영 리드 100%</span>
+      </div>
+      <div class="section-title-text">직접 기획하고 이끈 핵심 프로젝트</div>
+    </div>
+
+    <div class="project-list">
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <h3 class="card-title">전사 온보딩 체계 설계 및 운영 리드</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기간</span>2024.06 – 2026.07 (상·하반기 정기 운영)</span>
+          <span class="badge"><span class="badge-label">규모</span>총 5개 차수 · 300여 명 수료</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>신규 입사자의 조기 전력화를 목표로 온보딩 마스터플랜 설계</li>
+          <li>합숙 교육 기획 및 운영, 사내 강사 발굴 및 OJT 일정 수립</li>
+          <li>사내 강사 직접 출강 및 메인 퍼실리테이터 수행 (2026년 주진행)</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>총 300여 명의 신규 입사자 교육 수료 및 현업 배치 지원</li>
+          <li>신규 입사자의 조직문화 적응을 지원하고 현업 부서의 교육 부담 완화</li>
+          <li>사내 강사 풀(Pool) 확대를 통해 조직 내 학습 자산 내재화에 기여</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <h3 class="card-title">생산직군 3년차 대상 리텐션 교육</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기간</span>2024.05 – 2025.06</span>
+          <span class="badge"><span class="badge-label">규모</span>총 8차수 · 1일 8H</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>경영진 및 현업 요구사항을 분석하여 현장 생산직군 맞춤형 교육 과정 설계</li>
+          <li>직군 특성을 반영한 학습 콘텐츠 및 운영 프로세스 구축</li>
+          <li>사내 강사 섭외 및 직접 강의 진행</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>현장 생산직군 대상 최초의 맞춤형 리텐션 교육 체계 구축</li>
+          <li>조직과 직무 특성을 반영한 학습 경험을 제공하여 애사심 및 근속 의지 고취 등 경영진의 교육 니즈 충족</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <h3 class="card-title">입사 2년차 사원 대상 리텐션 교육</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기간</span>2024.10 – 2025.11</span>
+          <span class="badge"><span class="badge-label">규모</span>총 4차수 · 1박 2일</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>입사 2년 차 구성원 대상 학습 니즈 분석 및 교육 컨셉 설계</li>
+          <li>외부 교육 파트너 발굴 및 협업 리드</li>
+          <li>사내 강사 참여 및 학습 경험 설계 지원</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>기존 과정에 새로운 테마와 학습 경험을 부여하여 전사 대표 리텐션 프로그램으로 정착</li>
+          <li>교육생 만족도 최상위 수준 달성</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <h3 class="card-title">현장 관리자 대상 리더십 교육</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기간</span>2024.05</span>
+          <span class="badge"><span class="badge-label">규모</span>총 4차수</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>생산직군 관리자 대상 리더십 교육 과정 기획</li>
+          <li>공장 부서와 협업하여 실제 개선 이슈 및 Pain Point 분석</li>
+          <li>전년도 AUDIT 개선사항을 교육 과정에 반영하고 운영 프로세스 설계</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>교육 결과물이 실제 공장 AUDIT 증빙 자료로 활용될 수 있도록 체계 구축</li>
+          <li>교육의 현업 적용도를 높여 공장 품질 경쟁력 강화에 기여</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">05</span>
+          <h3 class="card-title">글로벌 법인 HRD 체계 구축 및 현지 컨설팅 지원</h3>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>인도네시아 법인의 니즈를 반영한 리텐션 프로그램 설계</li>
+          <li>현지 HRD 담당자 대상 프로그램 전수 및 OJT 진행</li>
+          <li>현지 직접 파견을 통한 교육 론칭 및 운영 안정화 지원</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>글로벌 법인 간 HRD 운영 기준과 학습 경험의 일관성 제고</li>
+          <li>현지에 적합한 교육 체계 구축 및 설계 지원</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">06</span>
+          <h3 class="card-title">구성원 경험 기반 조직문화 프로그램 개선</h3>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>전사 웰니스 프로그램 파일럿 기획 및 운영</li>
+          <li>참여 저해 요인을 분석하고 모집 방식을 개인 단위에서 팀 단위로 전환</li>
+          <li>조직의 문화적 맥락을 고려한 운영 프로세스 재설계</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>모집 미달 이슈를 개선하여 최종 2개 팀 성공적 운영</li>
+          <li>높은 참여 만족도를 달성하며 구성원 경험 중심의 운영 역량 확보</li>
+        </ul>
+        <div class="callout">
+          <div class="callout-label">Learning Point</div>
+          <p class="callout-text">
+            좋은 교육 콘텐츠를 기획하는 것을 넘어, 조직의 문화적 맥락과 구성원 경험을 고려한 운영 설계가 HRD의 핵심 역량임을 체감했습니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">07</span>
+          <h3 class="card-title">전사 학습 운영 체계 및 상시 학습 플랫폼 관리</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">규모</span>전사 1,800명</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>온·오프라인 법정의무교육 운영 관리</li>
+          <li>자체 HRD 온라인 플랫폼 및 외국어 학습 프로그램 운영</li>
+          <li>학습 현황 모니터링 및 구성원 커뮤니케이션 수행</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>데이터 기반 모니터링과 밀착형 커뮤니케이션을 통해 이수율 99% 달성</li>
+          <li>전사 상시 학습 인프라의 안정적 운영에 기여</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORTED PROJECTS -->
+<section class="section-block" style="padding-bottom: 0;">
+  <div class="page-wrap">
+    <div class="section-header fade-up">
+      <div class="section-label-row">
+        <span class="section-label-name">Supported Projects</span>
+        <span class="section-label-divider"></span>
+        <span class="section-label-desc">기획 및 운영 기여</span>
+      </div>
+      <div class="section-title-text">협업하여 기여한 프로젝트</div>
+    </div>
+
+    <div class="project-list">
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">S-01</span>
+          <h3 class="card-title">신입사원 대상 AI 활용 비즈니스 해커톤 도입</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기여도</span>기획 40% · 운영 100%</span>
+          <span class="badge"><span class="badge-label">기간</span>2026.07</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>Claude AI 및 바이브코딩을 활용한 비즈니스 해커톤 과정 운영</li>
+          <li>신입사원 대상 AI Tool 활용 학습 경험 제공</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>구성원의 최신 AI 활용 역량 강화 지원</li>
+          <li>조직의 DX(Digital Transformation) 및 AI 학습 문화 확산에 기여</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">S-02</span>
+          <h3 class="card-title">전사 조직문화 진단 및 부서별 디브리핑 운영</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기여도</span>30%</span>
+          <span class="badge"><span class="badge-label">기간</span>2026.04 – 2026.05</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>조직문화 진단 결과 보고서 편집</li>
+          <li>28개 조직 대상 디브리핑 일정 수립 및 운영 지원</li>
+          <li>부서별 커뮤니케이션 및 이해관계자 조율 수행</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card-header">
+          <span class="card-num">S-03</span>
+          <h3 class="card-title">AI 트렌드 연사 특강 시리즈 기획 및 운영</h3>
+        </div>
+        <div class="card-badges">
+          <span class="badge"><span class="badge-label">기여도</span>기획 50% · 운영 100%</span>
+          <span class="badge"><span class="badge-label">기간</span>2026.04 – 2026.06 (총 3회)</span>
+        </div>
+        <div class="card-section-title">주요 역할</div>
+        <ul class="card-list">
+          <li>AI 에이전트부터 피지컬 AI까지 트렌드 기반 주제 설계 및 연사 선정</li>
+          <li>연사 섭외, 강의 내용 조율 및 사전 커뮤니케이션 리드</li>
+          <li>구성원 대상 학습 경험 설계 및 현장 운영</li>
+        </ul>
+        <hr class="card-divider" />
+        <div class="card-section-title">성과</div>
+        <ul class="card-list">
+          <li>3회에 걸친 AI 트렌드 특강 시리즈를 통해 구성원의 기술 변화 인식 제고 및 학습 동기 강화에 기여</li>
+        </ul>
+        <div class="callout">
+          <div class="callout-label">Learning Point</div>
+          <p class="callout-text">
+            학습 효과를 높이려는 의도로 강사에게 조직 내부 맥락을 과도하게 주입하여 커스터마이징을 시도했으나, 오히려 전문가 고유의 통찰과 메시지 일관성이 희석되는 역효과가 발생했습니다.<br><br>
+            외부 전문가 활용의 핵심 가치는 조직 내부에서 얻을 수 없는 외부 시각과 전문가의 고유한 프레임에 있습니다. HRD 담당자의 역할은 강사의 콘텐츠를 통제하는 디렉터가 아니라, 학습 목적과 구성원 니즈를 명확히 전달하되 전문가의 자율성을 존중하는 퍼실리테이터임을 체감했습니다.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-name">Jayeong Lee · HRD Portfolio</span>
+        <span class="footer-copy">Innovation · Professionalism · Customer Orientation</span>
+      </div>
+    </footer>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 8) * 0.06 + 's';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
